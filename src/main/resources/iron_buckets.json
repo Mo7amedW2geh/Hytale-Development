@@ -1,0 +1,21 @@
+{
+  "BenchId": "Furnace",
+  "ExtraOutputs": [
+    {
+      "Outputs": [
+        {
+          "ItemId": "Iron_Bucket",
+          "Quantity": 1
+        }
+      ],
+      "PerFuelItemsConsumed": 1,
+      "IgnoredFuelSources": [],
+      "RequiredFuelSources": [
+        {
+          "ItemId": "*Iron_Bucket_State_Filled_Lava",
+          "Quantity": 1
+        }
+      ]
+    }
+  ]
+}

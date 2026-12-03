@@ -1,0 +1,37 @@
+{
+    "BenchId": "Furnace",
+    "ExtraOutputs": [
+        {
+            "Outputs": [
+                {
+                    "ItemId": "Iron_Bucket",
+                    "Quantity": 1
+                }
+            ],
+            "PerFuelItemsConsumed": 1,
+            "IgnoredFuelSources": [],
+            "RequiredFuelSources": [
+                {
+                    "ItemId": "*Iron_Bucket_State_Filled_Lava",
+                      "Quantity": 1
+                }
+            ]
+        },
+        {
+            "Outputs": [
+                {
+                    "ItemId": "Ingredient_Bar_Iron",
+                    "Quantity": 1
+                }
+            ],
+            "PerFuelItemsConsumed": 2,
+            "IgnoredFuelSources": [],
+            "RequiredFuelSources": [
+                {
+                    "ItemId": "Ingredient_Tree_Sap",
+                    "Quantity": 5
+                }
+            ]
+        }
+    ]
+}

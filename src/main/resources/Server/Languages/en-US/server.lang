@@ -1,0 +1,18 @@
+items.Iron_Bucket.name = Iron Bucket
+items.Iron_Bucket.description = [TMP] Can be filled with <color is="#ffffff">any liquid</color>.
+items.Iron_Bucket_Water.name = Iron Bucket (Water)
+items.Iron_Bucket_Water.description = [TMP] Contains <color is="#ffffff">Water</color> that can be placed in the world.
+items.Iron_Bucket_Lava.name = Iron Bucket (Lava)
+items.Iron_Bucket_Lava.description = [TMP] Contains <color is="#ffffff">Lava</color> that can be placed in the world or used as furnace fuel.
+items.Iron_Bucket_Poison.name = Iron Bucket (Poison)
+items.Iron_Bucket_Poison.description = [TMP] Contains <color is="#ffffff">Poison</color>. Handle with care.
+items.Iron_Bucket_Slime.name = Iron Bucket (Slime)
+items.Iron_Bucket_Slime.description = [TMP] Contains <color is="#ffffff">Slime</color> with strange properties.
+items.Iron_Bucket_Slime_Red.name = Iron Bucket (Red Slime)
+items.Iron_Bucket_Slime_Red.description = [TMP] Contains <color is="#ffffff">Red Slime</color> that radiates unstable energy.
+items.Iron_Bucket_Tar.name = Iron Bucket (Tar)
+items.Iron_Bucket_Tar.description = [TMP] Contains thick <color is="#ffffff">Tar</color>.
+items.Iron_Bucket_Milk.name = Iron Bucket (Milk)
+items.Iron_Bucket_Milk.description = [TMP] Contains <color is="#ffffff">Milk</color> that can be consumed for an <color is="#ffffff">Antidote</color> effect.
+items.Iron_Bucket_Mosshorn_Milk.name = Iron Bucket (Mosshorn Milk)
+items.Iron_Bucket_Mosshorn_Milk.description = [TMP] <i>You probably shouldn't drink this...</i>
