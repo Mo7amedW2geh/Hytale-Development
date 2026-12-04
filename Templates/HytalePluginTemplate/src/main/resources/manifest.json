@@ -1,0 +1,26 @@
+{
+    "Group": "MohamedPacks",
+    "Name": "ExamplePlugin",
+    "Version": "0.0.0",
+    "Description": "Description of your plugin",
+    "Authors": [
+        {
+            "Name": "Mohamed Wageh Tayee",
+            "Url": "https://www.youtube.com/@TimeTube-gaming"
+        }
+    ],
+    "Website": "https://your-plugin-website.com",
+    "DisabledByDefault": false,
+    "IncludesAssetPack": true,
+    "Dependencies": {
+        "Hytale:AssetModule": "*"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "ServerVersion": ">=0.5.3 <0.8.0",
+    "Main": "dev.mohamedpacks.ExamplePlugin",
+    "UpdateChecker": {
+        "CurseForge": ""
+    }
+}

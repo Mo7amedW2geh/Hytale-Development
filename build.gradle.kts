@@ -1,55 +1,59 @@
-plugins {
-// Uncomment if you are using IntelliJ.
-//  idea
-    java
-    id("com.azuredoom.hytale-tools") version "1.+"
+tasks.register("createPlugin") {
+    group = "hytale development"
+    description = "Creates a new plugin from Templates/HytalePluginTemplate."
+
+    doLast {
+        val configuredName = project.providers.gradleProperty("pluginName").orNull?.trim()
+        val pluginName = configuredName?.takeIf { it.isNotEmpty() } ?: run {
+            logger.lifecycle("Enter a name for the new plugin:")
+            System.`in`.bufferedReader().readLine()?.trim().orEmpty()
+        }
+        require(pluginName.isNotEmpty()) { "A plugin name is required." }
+        require(pluginName.matches(Regex("[A-Za-z][A-Za-z0-9]*"))) {
+            "Plugin name must start with a letter and contain only letters and numbers."
+        }
+
+        val templateDir = layout.projectDirectory.dir("Templates/HytalePluginTemplate").asFile
+        val destination = layout.projectDirectory.dir("Plugins/$pluginName").asFile
+        require(!destination.exists()) {
+            "Plugin folder already exists: ${destination.absolutePath}"
+        }
+        require(templateDir.isDirectory) {
+            "Plugin template directory not found: ${templateDir.absolutePath}"
+        }
+
+        project.copy {
+            from(templateDir)
+            into(destination)
+            rename { fileName ->
+                when (fileName) {
+                    "build.gradle.kts.template" -> "build.gradle.kts"
+                    "settings.gradle.kts.template" -> "settings.gradle.kts"
+                    "gradle.properties.template" -> "gradle.properties"
+                    else -> fileName
+                }
+            }
+        }
+
+        val settingsFile = destination.resolve("settings.gradle.kts")
+        val settingsText = settingsFile.readText()
+        require(Regex("(?m)^rootProject\\.name = .*").containsMatchIn(settingsText)) {
+            "Template settings.gradle.kts is missing rootProject.name."
+        }
+        settingsFile.writeText(
+            settingsText.replace(
+                Regex("(?m)^rootProject\\.name = .*$"),
+                "rootProject.name = \"$pluginName\""
+            )
+        )
+
+        val propertiesFile = destination.resolve("gradle.properties")
+        propertiesFile.writeText(
+            propertiesFile.readText()
+                .replace("mod_name = Replace Me", "mod_name = $pluginName")
+                .replace("mod_id = ExamplePlugin", "mod_id = $pluginName")
+        )
+
+        logger.lifecycle("Created plugin at ${destination.absolutePath}")
+    }
 }
-
-
-tasks.withType<Javadoc>().configureEach {
-    (options as org.gradle.external.javadoc.StandardJavadocDocletOptions).addStringOption("Xdoclint:-missing", "-quiet")
-}
-
-group = project.property("group").toString()
-
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(property("java_version").toString().toInt()))
-}
-
-hytaleTools {
-    javaVersion = property("java_version").toString().toInt()
-    hytaleVersion = property("hytale_version").toString()
-    manifestServerVersion = property("manifestServerVersion").toString()
-    manifestGroup = property("manifest_group").toString()
-    modId = property("mod_id").toString()
-    modDescription = property("mod_description").toString()
-    modUrl = property("mod_url").toString()
-    mainClass = property("main_class").toString()
-    modCredits = property("mod_author").toString()
-    manifestDependencies = property("manifest_dependencies").toString()
-    manifestOptionalDependencies = property("manifest_opt_dependencies").toString()
-    curseforgeId = property("curseforgeID").toString()
-    disabledByDefault = property("disabled_by_default").toString().toBoolean()
-    includesPack = property("includes_pack").toString().toBoolean()
-    patchline = property("patchline").toString()
-    injectServerJavadocsIntoSources = property("injectServerJavadocsIntoSources").toString().toBoolean()
-    generateAssetsBinary = property("generateAssetsBinary").toString().toBoolean()
-    // hytaleHomeOverride = property("hytaleHomeOverride").toString()
-}
-
-repositories {
-    mavenCentral()
-}
-
-tasks.named<Jar>("jar") {
-    archiveBaseName.set(project.property("mod_name").toString())
-    archiveVersion.set(project.property("version").toString())
-}
-
-// Uncomment if you are using IntelliJ.
-// idea {
-//     module {
-//         isDownloadSources = true
-//         isDownloadJavadoc = true
-//     }
-// }

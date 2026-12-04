@@ -26,30 +26,30 @@ group = dev.MohamedPacks
 manifest_group = MohamedPacks
 
 # Human-readable mod name.
-mod_name = Iron Buckets
+mod_name = Replace Me
 
 # Fully-qualified plugin entry point class.
-main_class = dev.mohamedpacks.IronBucketsPlugin
+main_class = dev.mohamedpacks.ExamplePlugin
 
 # Comma-separated author entries. Author names cannot contain spaces.
 # Each entry supports: Name, Name|Email, or Name|Email|Url.
 # Example: AzureDoom|azuredoom@example.com|https://example.com,SomeOtherAuthor
 mod_author = Mohamed Wageh Tayee||https://www.youtube.com/@TimeTube-gaming
 
-# Unique lowercase mod identifier.
-mod_id = Iron_Buckets
+# Unique mod identifier.
+mod_id = ExamplePlugin
 
 # SPDX-style license identifier or Proprietary.
 mod_license = MIT
 
 # Short description written into manifest.json.
-mod_description = Iron buckets that can be filled with any liquid.
+mod_description = Description of your plugin
 
 # Project website, source, or download URL.
-mod_url = https://www.curseforge.com/hytale/mods/iron-buckets
+mod_url = https://your-plugin-website.com
 
 # Initial mod version.
-version = 1.1.0
+version = 0.0.0
 
 # Manifest / packaging options
 # Whether this mod includes an asset pack.
@@ -74,7 +74,7 @@ manifest_dependencies = Hytale:AssetModule=*
 manifest_opt_dependencies = 
 
 # CurseForge project ID used by update checking, if any.
-curseforgeID = 1443556
+curseforgeID = 
 
 # Injects hosted Hytale API docs into generated Vineflower server sources for easier IDE browsing.
 injectServerJavadocsIntoSources = true
@@ -83,4 +83,4 @@ injectServerJavadocsIntoSources = true
 generateAssetsBinary = false
 
 # Optional path to a local Hytale installation, a directory containing Assets.zip, or an Assets.zip file. When set, local dev tasks use this assets zip directly instead of requiring the Gradle cached assets zip.
-hytaleHomeOverride = /path/to/Hytale/install/release/package/game/latest/Assets.zip
+hytaleHomeOverride = C:\Users\moham\AppData\Roaming\Hytale\install\release\package\game\latest\Assets.zip

@@ -1,16 +1,9 @@
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        mavenCentral()
-        maven {
-            name = "AzureDoom Maven"
-            url = uri("https://maven.azuredoom.com/mods")
-        }
+rootProject.name = "HytaleDevelopment"
+
+// Treat each plugin as an included build so IntelliJ imports its Gradle classpath too.
+file("Plugins").listFiles()
+    ?.filter { pluginDir ->
+        pluginDir.isDirectory &&
+            (pluginDir.resolve("settings.gradle.kts").isFile || pluginDir.resolve("settings.gradle").isFile)
     }
-}
-
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
-
-rootProject.name = "FurnaceExtensions"
+    ?.forEach { pluginDir -> includeBuild(pluginDir) }

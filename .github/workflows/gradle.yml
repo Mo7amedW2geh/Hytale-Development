@@ -19,4 +19,4 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v5
     - name: Verify build is not broken
-      run: ./gradlew build
+      run: ./gradlew -p Plugins/IronBuckets build
