@@ -1,7 +1,6 @@
 plugins {
-    idea
     java
-    id("com.azuredoom.hytale-tools") version "1.+"
+    id("com.azuredoom.hytale-tools")
 }
 
 
@@ -31,9 +30,9 @@ hytaleTools {
     disabledByDefault = property("disabled_by_default").toString().toBoolean()
     includesPack = property("includes_pack").toString().toBoolean()
     patchline = property("patchline").toString()
-    injectServerJavadocsIntoSources = property("injectServerJavadocsIntoSources").toString().toBoolean()
-    generateAssetsBinary = property("generateAssetsBinary").toString().toBoolean()
-    hytaleHomeOverride = property("hytaleHomeOverride").toString()
+    injectServerJavadocsIntoSources = project.findProperty("injectServerJavadocsIntoSources")?.toString()?.toBoolean() ?: true
+    generateAssetsBinary = project.findProperty("generateAssetsBinary")?.toString()?.toBoolean() ?: false
+    hytaleHomeOverride = project.findProperty("hytaleHomeOverride")?.toString() ?: ""
 }
 
 repositories {
@@ -45,11 +44,4 @@ tasks.named<Jar>("jar") {
         project.property("mod_name").toString() +
                 " v" + project.property("version").toString() + ".jar"
     )
-}
-
-idea {
-    module {
-        isDownloadSources = true
-        isDownloadJavadoc = true
-    }
 }

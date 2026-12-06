@@ -1,3 +1,32 @@
+plugins {
+    id("com.azuredoom.hytale-workspace") version "1.+"
+}
+
+val pluginProjects = subprojects.map { it.path }
+val workspaceHost = findProject(":IronBuckets")?.path ?: pluginProjects.firstOrNull()
+
+hytaleWorkspace {
+    modProjects = pluginProjects
+    hostProject = workspaceHost
+    generatedSourcesRepoDirectory = layout.buildDirectory.dir("generated-sources-shared").get().asFile
+}
+
+tasks.register("setupHytaleDev") {
+    group = "hytale"
+    description = "Prepares shared Hytale development files using the workspace host plugin."
+    if (workspaceHost != null) {
+        dependsOn("$workspaceHost:setupHytaleDev")
+    } else {
+        doLast { throw GradleException("Create a plugin under Plugins before setting up Hytale development.") }
+    }
+}
+
+tasks.register("runServer") {
+    group = "hytale"
+    description = "Runs one Hytale server with every workspace plugin loaded."
+    dependsOn("runAllMods")
+}
+
 tasks.register("createPlugin") {
     group = "hytale development"
     description = "Creates a new plugin from Templates/HytalePluginTemplate."

@@ -1,4 +1,7 @@
 pluginManagement {
+    plugins {
+        id("com.azuredoom.hytale-tools") version "1.+"
+    }
     repositories {
         gradlePluginPortal()
         mavenCentral()

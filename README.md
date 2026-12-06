@@ -1,6 +1,6 @@
 # Hytale Development
 
-This workspace keeps the reusable plugin starter and all of your plugins together. Each folder under `Plugins/` is an independent Gradle build, and the workspace includes those builds so IntelliJ can resolve their Gradle and Hytale APIs.
+This workspace keeps the reusable plugin starter and all of your plugins together. Plugins under `Plugins/` are Gradle subprojects in the workspace and can also be opened individually using their own settings and wrappers.
 
 ## Create a plugin
 
@@ -15,9 +15,17 @@ The task creates `Plugins/<PluginName>`, fills in the Gradle project name and mo
 3. Review `gradle.properties` and update the plugin metadata, including `group`, `manifest_group`, `mod_name`, `mod_id`, `main_class`, `mod_author`, `mod_description`, and `mod_url`.
 4. If IntelliJ shows unresolved Gradle symbols, reload the workspace Gradle project so included builds are synced.
 
+The workspace-wide `hytaleHomeOverride` belongs in the root `gradle.properties`; the workspace passes it to each plugin. Do not copy that machine-specific path into every plugin’s properties file.
+
+The root `gradle.properties` also holds the shared Gradle runtime options (`org.gradle.*`) and the Hytale source options `injectServerJavadocsIntoSources` and `generateAssetsBinary`. Plugin folders keep only metadata that can differ between mods.
+
 ## Useful Gradle tasks
 
-Run these from the plugin’s Gradle task list or from its folder with the wrapper:
+Run `setupHytaleDev` from the workspace root once to prepare shared Hytale development files. Each plugin still has its own `setupHytaleDev` task for project-specific setup.
+
+From the workspace root, run `runServer` to launch one server with all plugins loaded, or `runAllMods` to use the Hytale workspace task directly. To run just one plugin, select that plugin’s own `runServer` task.
+
+Other useful tasks from a plugin:
 
 ```text
 setupHytaleDev
@@ -47,3 +55,10 @@ Templates/HytalePluginTemplate/  Reusable starter files
 Plugins/IronBuckets/             Existing plugin
 Plugins/<PluginName>/            Plugins created by the Gradle task
 ```
+
+| Feature | Shortcut (Windows) | Purpose |
+|---|---|---|
+| Go to Declaration | `Ctrl + B` | Open the declaration of a class or method |
+| Find Usages | `Alt + F7` | Find where something is used |
+| Search Everywhere | Double-tap `Shift` | Search for classes, files, and actions |
+| Navigate Back | `Ctrl + Alt + Left` | Return to the previous location |
