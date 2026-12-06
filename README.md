@@ -56,7 +56,7 @@ Plugins/IronBuckets/             Existing plugin
 Plugins/<PluginName>/            Plugins created by the Gradle task
 ```
 
-# **Useful IntelliJ IDEA Navigation Shortcuts**
+## **Useful IntelliJ IDEA Navigation Shortcuts**
 
 | Feature           | Shortcut (Windows)  | Purpose                                   |
 | ----------------- | ------------------- | ----------------------------------------- |
