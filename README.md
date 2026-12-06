@@ -56,9 +56,11 @@ Plugins/IronBuckets/             Existing plugin
 Plugins/<PluginName>/            Plugins created by the Gradle task
 ```
 
-| Feature | Shortcut (Windows) | Purpose |
-|---|---|---|
-| Go to Declaration | `Ctrl + B` | Open the declaration of a class or method |
-| Find Usages | `Alt + F7` | Find where something is used |
-| Search Everywhere | Double-tap `Shift` | Search for classes, files, and actions |
-| Navigate Back | `Ctrl + Alt + Left` | Return to the previous location |
+# **Useful IntelliJ IDEA Navigation Shortcuts**
+
+| Feature           | Shortcut (Windows)  | Purpose                                   |
+| ----------------- | ------------------- | ----------------------------------------- |
+| Go to Declaration | `Ctrl + B`          | Open the declaration of a class or method |
+| Find Usages       | `Alt + F7`          | Find where something is used              |
+| Search Everywhere | Double-tap `Shift`  | Search for classes, files, and actions    |
+| Navigate Back     | `Ctrl + Alt + Left` | Return to the previous location           |
